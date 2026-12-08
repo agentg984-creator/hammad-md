@@ -9,6 +9,7 @@ cmd(
     {
         pattern: 'ping',
         alias: ['speed'],
+        fromMe: true, // owner runs .ping in his own self-chat
         desc: 'Check bot speed / latency',
         category: 'general',
         react: '🏓',

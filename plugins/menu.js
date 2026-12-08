@@ -13,6 +13,7 @@ cmd(
     {
         pattern: 'menu',
         alias: ['help', 'list'],
+        fromMe: true, // owner runs .menu in his own self-chat
         desc: 'Show the Hammad MD command menu',
         category: 'general',
         react: '📜',

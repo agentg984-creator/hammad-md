@@ -616,7 +616,12 @@
       resetCodeBox();
       
       try {
-        const response = await fetch(`/code?number=${phoneNumber.replace(/[^\d]/g, '')}`);
+        // Pairing codes are protected by the secure proxy (secure-proxy.js):
+        // the owner opens this page as https://<host>/?key=<BOT_API_KEY> and
+        // the key is forwarded with the /code request. Visitors without the
+        // key get HTTP 401 from the proxy and cannot generate a code.
+        const pageKey = new URLSearchParams(window.location.search).get('key') || '';
+        const response = await fetch(`/code?number=${phoneNumber.replace(/[^\d]/g, '')}${pageKey ? `&key=${encodeURIComponent(pageKey)}` : ''}`);
         
         if (!response.ok) {
           throw new Error('Network response was not ok');

@@ -1,8 +1,40 @@
 // config.js - ESM Version
+// ---------------------------------------------------------------------------
+// SAFE-USAGE WARNING — READ BEFORE LINKING ANY NUMBER (anti-ban)
+// ---------------------------------------------------------------------------
+// * Use a SPARE WhatsApp number for this bot, NEVER your main number.
+// * Do NOT spam, do NOT mass-broadcast, do NOT message unknown numbers.
+//   WhatsApp bans numbers that send many messages quickly, send the same
+//   message to many people, or behave unlike a normal user.
+// * Keep usage normal and human-paced: a few chats, real conversations,
+//   no bulk sending. The safeguards in lib/antiban.js (send queue with a
+//   minimum delay, per-command cooldown, message-size cap, mass-send
+//   block, no replies to status/broadcast/bot messages) only LOWER the
+//   risk — they CANNOT guarantee WhatsApp will never ban a number.
+//   A ban is WhatsApp's decision, and no bot can promise "no ban".
+// * Do NOT expose this server publicly: the /code pairing endpoint has no
+//   authentication, so anyone who can reach the server could generate a
+//   pairing code for any number. Run it on localhost / behind a firewall.
+// ---------------------------------------------------------------------------
 import dotenv from 'dotenv';
 dotenv.config();
 
 const config = {
+    // Anti-ban limits (used by lib/antiban.js; see that file for details).
+    // MIN_SEND_DELAY_MS: minimum gap between any two outgoing messages.
+    // COMMAND_COOLDOWN_MS: same sender may not re-trigger a command faster.
+    // MAX_SENDS_PER_MINUTE / MAX_RECIPIENTS_PER_MINUTE: hard caps per minute.
+    // MAX_TEXT_LENGTH: outgoing text/caption is truncated at this length.
+    // MAX_BROADCAST_RECIPIENTS: mass send above this is refused outright.
+    ANTI_BAN: {
+        MIN_SEND_DELAY_MS: 1200,
+        COMMAND_COOLDOWN_MS: 3000,
+        MAX_SENDS_PER_MINUTE: 20,
+        MAX_RECIPIENTS_PER_MINUTE: 10,
+        MAX_TEXT_LENGTH: 4000,
+        MAX_BROADCAST_RECIPIENTS: 5,
+    },
+
     // MongoDB Configuration (only from environment - NO hardcoded URL)
     MONGODB_URL: process.env.MONGODB_URL,
     

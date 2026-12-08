@@ -5,7 +5,9 @@
   "description": "Hammad MD WhatsApp Bot",
   "main": "index.js",
   "scripts": {
-    "start": "node --expose-gc index.js",
+    "start": "node pairing-server.js",
+    "start:bot": "node --expose-gc index.js",
+    "start:pairing": "node pairing-server.js",
     "start:pm2": "pm2 start index.js --node-args='--expose-gc' --deep-monitoring --name HAMMAD-MD",
     "stop": "pm2 stop HAMMAD-MD",
     "restart": "pm2 restart HAMMAD-MD"

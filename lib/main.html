@@ -520,6 +520,10 @@
           <i class="fas fa-copy"></i>
           Copy Code
         </button>
+
+        <p style="text-align:center;margin-top:16px;font-size:14px;opacity:.8">
+          Code not working? <a id="qrLink" href="#" style="color:#8ea2ff">Pair with QR code instead</a>
+        </p>
       </form>
 
       <div class="footer">
@@ -632,6 +636,9 @@
         if (data.code && data.code !== 'Service Unavailable') {
           showCode(data.code);
           showToast('Pair code generated successfully!');
+          // QR alternative: same number, same key, /qr shows a scannable QR.
+          const qrLink = document.getElementById('qrLink');
+          if (qrLink) qrLink.href = `/qr?number=${phoneNumber.replace(/[^\d]/g, '')}${pageKey ? `&key=${encodeURIComponent(pageKey)}` : ''}`;
         } else {
           throw new Error('Service temporarily unavailable');
         }

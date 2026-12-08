@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+node_modules/
+session/
+session.json
+creds.json
+*.creds.json
+auth_info/
+.temp_plugins/
+*.log
+*.pem
+*.key
+.DS_Store
+lib/warnings.json

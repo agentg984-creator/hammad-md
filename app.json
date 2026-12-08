@@ -1,0 +1,22 @@
+{
+  "name": "HAMMAD-MD",
+  "description": "Javascript WhatsApp bot made by Hammad MD Tech",
+  "logo": "https://pomf2.lain.la/f/f4fwx6ge.jpg",
+  "keywords": ["HAMMAD-BOT"],
+  "success_url": "/",
+  "stack": "container",
+  
+  "env": {
+    "MONGODB_URL": {
+      "description": "MongoDB connection string for database storage",
+      "required": false
+    }
+  },
+
+  "buildpacks": [
+    {
+      "url": "https://github.com/heroku/heroku-buildpack-nodejs.git"
+    }
+  ],
+  "stack": "heroku-26"
+}
